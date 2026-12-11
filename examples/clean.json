@@ -1,0 +1,82 @@
+{
+  "name": "deploy-runbook",
+  "documents": [
+    {
+      "id": "rollback",
+      "title": "Production rollback runbook",
+      "tags": [
+        "deploy",
+        "rollback"
+      ],
+      "text": "To roll back checkout-api, first verify the current release with `deployctl status`. If error rate exceeds 2 percent for five minutes, run `deployctl rollback checkout-api --to previous`. The previous artifact remains available for 30 days. Never delete the release artifact before validation completes."
+    },
+    {
+      "id": "database",
+      "title": "Database migration safety",
+      "tags": [
+        "database",
+        "deploy"
+      ],
+      "text": "Migrations are expand-then-contract. Add the nullable column first. Backfill in batches of 500 rows. Only remove the old column after two successful production deploys and a verified backup. The backup bucket is s3://ops-backups with a 35 day retention policy."
+    },
+    {
+      "id": "secrets",
+      "title": "Key rotation policy",
+      "tags": [
+        "security"
+      ],
+      "text": "Rotate the signing key every 90 days. Keep the previous key active for a 24 hour overlap. Store keys in the vault, never in environment logs. Revoke the old key after verifying zero authentication failures."
+    },
+    {
+      "id": "noise",
+      "title": "Team lunch",
+      "tags": [],
+      "text": "The team lunch is on Friday. Please choose pizza or salad by Thursday noon. The office plants need watering."
+    }
+  ],
+  "budgets": [
+    256,
+    512,
+    1024,
+    2048
+  ],
+  "cases": [
+    {
+      "id": "rollback-command",
+      "query": "How do I roll back checkout-api after errors?",
+      "needles": [
+        {
+          "docId": "rollback",
+          "text": "deployctl rollback checkout-api --to previous",
+          "critical": true
+        },
+        {
+          "docId": "rollback",
+          "text": "error rate exceeds 2 percent for five minutes"
+        }
+      ]
+    },
+    {
+      "id": "migration-order",
+      "query": "When can I remove the old database column?",
+      "needles": [
+        {
+          "docId": "database",
+          "text": "after two successful production deploys and a verified backup",
+          "critical": true
+        }
+      ]
+    },
+    {
+      "id": "rotation-overlap",
+      "query": "How long does the previous signing key remain active?",
+      "needles": [
+        {
+          "docId": "secrets",
+          "text": "24 hour overlap",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

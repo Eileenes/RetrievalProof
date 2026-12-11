@@ -1,0 +1,39 @@
+{
+  "name": "clipped-evidence",
+  "documents": [
+    {
+      "id": "policy",
+      "title": "Refund policy",
+      "tags": [
+        "refund"
+      ],
+      "text": "Section 1. Customers may request a refund within thirty days of purchase. Section 2. Refunds are issued to the original payment method. Section 3. Enterprise customers must obtain written approval from their account manager. Section 4. Refund processing takes five to seven business days. Section 5. Digital gift cards are non-refundable. The exact refund window starts on the delivery confirmation timestamp, not the order creation timestamp."
+    },
+    {
+      "id": "faq",
+      "title": "Shipping FAQ",
+      "tags": [
+        "delivery"
+      ],
+      "text": "Standard shipping takes three to five business days. Refund requests do not cancel an existing shipment automatically. Contact support to stop delivery."
+    }
+  ],
+  "budgets": [
+    128,
+    192,
+    256
+  ],
+  "cases": [
+    {
+      "id": "window",
+      "query": "When does the refund window start?",
+      "needles": [
+        {
+          "docId": "policy",
+          "text": "starts on the delivery confirmation timestamp, not the order creation timestamp",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}

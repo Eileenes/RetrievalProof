@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetrievalProof — evidence survives the context budget</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a class="brand" href="/">◈ RetrievalProof</a><span class="tag">DETERMINISTIC · LOCAL · NO MODEL CALLS</span><a href="https://github.com/Eileenes/RetrievalProof" target="_blank">GitHub ↗</a></header>
+<main>
+<section class="hero"><div><p class="eyebrow">CONTEXT COMPRESSION / RAG ACCEPTANCE</p><h1>Saved bytes are not<br>saved evidence.</h1><p>Paste a corpus and the questions it must answer. RetrievalProof checks whether the exact evidence survives a UTF-8 byte budget — not just whether a related document was retrieved.</p></div><div class="decision"><label>LOAD AN EXAMPLE</label><div class="demo-row"><button data-demo="clean">Clean runbook</button><button data-demo="clipped">Clipped evidence</button><button data-demo="broken">Broken fixture</button></div><small>Or import your own JSON corpus below.</small></div></section>
+<section class="workspace"><div class="editor-panel"><div class="panel-head"><span>CORPUS INPUT</span><button id="sample">Load JSON schema</button></div><textarea id="corpus" spellcheck="false" aria-label="Corpus JSON"></textarea><div class="actions"><button id="file">Import file</button><input id="fileinput" type="file" accept=".json" hidden><button class="primary" id="run">Run audit →</button><span id="status">Ready</span></div></div><div class="result-panel" id="result"><div class="empty">Your evidence report will appear here.<br><span>Nothing leaves your browser except the local audit request.</span></div></div></section>
+<section class="method"><h2>What this actually measures</h2><div class="three"><article><b>01 / Rank</b><p>BM25-style lexical search with title and tag boosts. Reproducible; no embedding service required.</p></article><article><b>02 / Clip</b><p>Pack the top five snippets under 128 B–64 KB budgets without cutting UTF-8 characters.</p></article><article><b>03 / Witness</b><p>Match the exact expected evidence in returned text. Correct document + lost sentence still fails.</p></article></div></section>
+</main><footer>MIT · Node 22+ · Zero telemetry · <a href="https://github.com/Eileenes/RetrievalProof#readme">Docs</a></footer>
+<script type="module" src="/app.js"></script>
+</body></html>

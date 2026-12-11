@@ -1,0 +1,26 @@
+{
+  "name": "broken-fixture",
+  "documents": [
+    {
+      "id": "guide",
+      "title": "Rate limits",
+      "tags": [
+        "api"
+      ],
+      "text": "The API allows 100 requests per minute. Burst traffic may receive HTTP 429. Retry after the number of seconds in the Retry-After header."
+    }
+  ],
+  "cases": [
+    {
+      "id": "limit",
+      "query": "What is the API request limit?",
+      "needles": [
+        {
+          "docId": "guide",
+          "text": "500 requests per minute",
+          "critical": true
+        }
+      ]
+    }
+  ]
+}
